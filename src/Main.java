@@ -3,30 +3,30 @@ public class Main {
     public static void main(String[] args) {
 
         System.out.println("Practicar mucho = aprobar :)");
-
     }
+
+    // =====================================================
+    // ====================== ARRAYS =======================
+    // =====================================================
+
+
     // -----------------------------------------------------
     // 4. SUMAR TODOS LOS NÚMEROS
     // -----------------------------------------------------
-    // SI EL EJERCICIO TE PIDE:
-    // - sumar
-    // - total
-    // - acumulado
-    //
-    // SIEMPRE:
-    // int suma = 0;
+    // IDEA DE EXAMEN:
+    // - sumar todo el array
+    // - acumulador
     // -----------------------------------------------------
 
     public static int getTotalSum(int[] array){
 
-        // acumulador
         int suma = 0;
 
-        // recorremos el array
-        for(int num : array){
+        // recorremos todo el array con for clásico
+        for(int i = 0; i < array.length; i++){
 
-            // vamos acumulando
-            suma += num;
+            // vamos sumando cada elemento
+            suma = suma + array[i];
         }
 
         return suma;
@@ -37,17 +37,17 @@ public class Main {
     // -----------------------------------------------------
     // 5. MULTIPLICAR TODOS LOS NÚMEROS
     // -----------------------------------------------------
-    // MUY IMPORTANTE:
-    // para multiplicar SIEMPRE empezar en 1
+    // IMPORTANTE:
+    // multiplicación SIEMPRE empieza en 1
     // -----------------------------------------------------
 
     public static int getTotalMul(int[] array){
 
         int producto = 1;
 
-        for(int num : array){
+        for(int i = 0; i < array.length; i++){
 
-            producto *= num;
+            producto = producto * array[i];
         }
 
         return producto;
@@ -56,49 +56,37 @@ public class Main {
 
 
     // -----------------------------------------------------
-    // 6. DEVOLVER SOLO LOS NÚMEROS PARES
+    // 6. DEVOLVER SOLO PARES
     // -----------------------------------------------------
-    // ESTE TIPO ES MUY TÍPICO
-    //
-    // SI TE PIDEN:
-    // - filtrar
-    // - devolver solo algunos
-    // - crear nuevo array
-    //
-    // SIEMPRE:
-    // 1. contar
-    // 2. crear array
+    // PASOS CLAVE EN EXAMEN:
+    // 1. contar pares
+    // 2. crear array exacto
     // 3. rellenar
     // -----------------------------------------------------
 
     public static int[] getEvenArray(int[] array){
 
-        // contar cuantos pares hay
         int count = 0;
 
-        for(int num : array){
+        // 1. contar cuántos pares hay
+        for(int i = 0; i < array.length; i++){
 
-            // % 2 == 0 => par
-            if(num % 2 == 0){
+            if(array[i] % 2 == 0){
                 count++;
             }
         }
 
-        // crear array exacto
+        // 2. crear array del tamaño exacto
         int[] result = new int[count];
 
-        // índice auxiliar
         int j = 0;
 
-        // rellenar array
-        for(int num : array){
+        // 3. rellenar array
+        for(int i = 0; i < array.length; i++){
 
-            if(num % 2 == 0){
+            if(array[i] % 2 == 0){
 
-                // guardar número
-                result[j] = num;
-
-                // avanzar posición
+                result[j] = array[i];
                 j++;
             }
         }
@@ -109,17 +97,17 @@ public class Main {
 
 
     // -----------------------------------------------------
-    // 7. DEVOLVER SOLO LOS IMPARES
+    // 7. DEVOLVER SOLO IMPARES
     // -----------------------------------------------------
 
     public static int[] getOddArray(int[] array){
 
         int count = 0;
 
-        for(int num : array){
+        // contar impares
+        for(int i = 0; i < array.length; i++){
 
-            // impar
-            if(num % 2 != 0){
+            if(array[i] % 2 != 0){
                 count++;
             }
         }
@@ -128,12 +116,12 @@ public class Main {
 
         int j = 0;
 
-        for(int num : array){
+        // rellenar
+        for(int i = 0; i < array.length; i++){
 
-            if(num % 2 != 0){
+            if(array[i] % 2 != 0){
 
-                result[j] = num;
-
+                result[j] = array[i];
                 j++;
             }
         }
@@ -146,9 +134,8 @@ public class Main {
     // -----------------------------------------------------
     // 8. INVERTIR ARRAY
     // -----------------------------------------------------
-    // MUY IMPORTANTE:
+    // TRUCO CLAVE:
     // array.length - 1 - i
-    // sirve para recorrer al revés
     // -----------------------------------------------------
 
     public static int[] getReverse(int[] array){
@@ -157,7 +144,6 @@ public class Main {
 
         for(int i = 0; i < array.length; i++){
 
-            // coger números desde el final
             result[i] = array[array.length - 1 - i];
         }
 
@@ -167,21 +153,19 @@ public class Main {
 
 
     // -----------------------------------------------------
-    // 9. BUSCAR EL NÚMERO MAYOR
+    // 9. NÚMERO MÁXIMO
     // -----------------------------------------------------
     // IMPORTANTE:
-    // empezar con el primer número
+    // empezar en array[0]
     // -----------------------------------------------------
 
     public static int getMaxArray(int[] array){
 
         int max = array[0];
 
-        // empezamos en 1 porque el 0 ya está guardado
         for(int i = 1; i < array.length; i++){
 
             if(array[i] > max){
-
                 max = array[i];
             }
         }
@@ -192,7 +176,7 @@ public class Main {
 
 
     // -----------------------------------------------------
-    // 10. BUSCAR EL NÚMERO MENOR
+    // 10. NÚMERO MÍNIMO
     // -----------------------------------------------------
 
     public static int getMinArray(int[] array){
@@ -202,7 +186,6 @@ public class Main {
         for(int i = 1; i < array.length; i++){
 
             if(array[i] < min){
-
                 min = array[i];
             }
         }
@@ -215,35 +198,28 @@ public class Main {
     // -----------------------------------------------------
     // 11. UNIR DOS ARRAYS
     // -----------------------------------------------------
-    // MUY TÍPICO EN EXAMEN
-    //
-    // SI TE PIDEN:
-    // - merge
-    // - unir arrays
-    // - concatenar arrays
+    // IDEA:
+    // crear uno nuevo del tamaño total
+    // copiar primero uno y luego otro
     // -----------------------------------------------------
 
     public static int[] mergeArrays(int[] array1, int[] array2){
 
-        // tamaño total
         int[] result = new int[array1.length + array2.length];
 
-        // índice auxiliar
         int k = 0;
 
-        // copiar primer array
+        // copiar array1
         for(int i = 0; i < array1.length; i++){
 
             result[k] = array1[i];
-
             k++;
         }
 
-        // copiar segundo array
+        // copiar array2
         for(int i = 0; i < array2.length; i++){
 
             result[k] = array2[i];
-
             k++;
         }
 
@@ -253,16 +229,14 @@ public class Main {
 
 
     // -----------------------------------------------------
-    // 12. COMPROBAR SI UN ARRAY ES TODO PAR
+    // 12. TODOS PARES
     // -----------------------------------------------------
 
     public static boolean isEvenArray(int[] array){
 
-        for(int num : array){
+        for(int i = 0; i < array.length; i++){
 
-            // si encontramos uno impar
-            if(num % 2 != 0){
-
+            if(array[i] % 2 != 0){
                 return false;
             }
         }
@@ -273,23 +247,20 @@ public class Main {
 
 
     // -----------------------------------------------------
-    // 13. COMPROBAR SI UN NÚMERO ES PRIMO
+    // 13. PRIMO
     // -----------------------------------------------------
-    // MUY IMPORTANTE
-    // suele caer muchísimo
+    // regla:
+    // si tiene divisor → no primo
     // -----------------------------------------------------
 
     public static boolean isPrime(int num){
 
-        // menores o iguales a 1 NO son primos
         if(num <= 1){
             return false;
         }
 
-        // buscamos divisores
         for(int i = 2; i < num; i++){
 
-            // si divide exacto => no primo
             if(num % i == 0){
                 return false;
             }
@@ -301,18 +272,16 @@ public class Main {
 
 
     // -----------------------------------------------------
-    // 14. CONTAR PRIMOS EN ARRAY
+    // 14. CONTAR PRIMOS
     // -----------------------------------------------------
 
     public static int getPrimeCount(int[] array){
 
         int contador = 0;
 
-        for(int num : array){
+        for(int i = 0; i < array.length; i++){
 
-            // usamos la función anterior
-            if(isPrime(num)){
-
+            if(isPrime(array[i])){
                 contador++;
             }
         }
